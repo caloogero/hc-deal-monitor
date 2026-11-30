@@ -1,0 +1,282 @@
+[
+  {
+    "id": "surgery-partners",
+    "acq": "HealthSpan Partners",
+    "date": "2026-11-13",
+    "buyer": "HealthSpan Partners (Bon Secours Mercy Health)",
+    "target": "Surgery Partners",
+    "sector": "Providers",
+    "type": "Acquisition",
+    "status": "Pending",
+    "value": 6000,
+    "close": "Q1 2027",
+    "title": "Surgery Partners raises HealthSpan price to $25 a share after rejecting a UnitedHealth bid",
+    "summary": "The ASC operator turned down an unsolicited $28 per share offer from UnitedHealth Group and instead amended its merger agreement with HealthSpan, lifting the price from $23.50. Bain Capital, which holds about 39%, has agreed to vote in favor. Enterprise value is up to roughly $6B.",
+    "source": "Becker’s",
+    "url": "https://www.beckershospitalreview.com/hospital-transactions-and-valuation/the-week-in-hospital-ma-34/",
+    "tags": [
+      "ASC",
+      "Competing bid"
+    ]
+  },
+  {
+    "id": "option-care",
+    "acq": "CD&R",
+    "date": "2026-10-06",
+    "buyer": "Clayton, Dubilier & Rice (McKesson minority stake)",
+    "target": "Option Care Health",
+    "sector": "Providers",
+    "type": "Take-private",
+    "status": "Pending",
+    "value": 5800,
+    "close": "H1 2027",
+    "title": "CD&R agrees to take home infusion provider Option Care Health private",
+    "summary": "The $5.8B deal is backed by $3.1B of debt financing from Goldman Sachs, Bank of America and Barclays, with McKesson taking a minority stake alongside CD&R.",
+    "source": "Dakota",
+    "url": "https://www.dakota.com/resources/blog/top-10-healthcare-transactions-october-2026",
+    "tags": [
+      "Home infusion",
+      "PE buyout"
+    ]
+  },
+  {
+    "id": "centerwell",
+    "acq": "BlackRock (HPS)",
+    "date": "2026-10-13",
+    "buyer": "BlackRock (HPS Investment Partners)",
+    "target": "CenterWell Senior Primary Care clinics (~150)",
+    "sector": "Providers",
+    "type": "Joint venture",
+    "status": "Pending",
+    "value": 2800,
+    "close": "Q4 2026",
+    "title": "Humana restructures CenterWell clinic JV with BlackRock’s HPS",
+    "summary": "BlackRock takes a majority stake by buying out WCAS’s equity, valued at about $2.8B. CenterWell keeps a minority stake and continues to run the clinics. The deal removes put arrangements that sat as liabilities on Humana’s balance sheet.",
+    "source": "Dakota",
+    "url": "https://www.dakota.com/resources/blog/top-10-healthcare-transactions-october-2026",
+    "tags": [
+      "Primary care",
+      "Medicare Advantage"
+    ]
+  },
+  {
+    "id": "xodus",
+    "acq": "STERIS",
+    "date": "2026-10-12",
+    "buyer": "STERIS",
+    "target": "Xodus Medical",
+    "sector": "Medtech",
+    "type": "Acquisition",
+    "status": "Pending",
+    "value": 2250,
+    "close": "By Dec 31, 2026",
+    "title": "STERIS to buy majority stake in Xodus Medical for $2.1B plus earnout",
+    "summary": "Purchase price is $2.1B at closing plus up to $150M tied to 2028 performance. About $300M of cash tax benefits bring the net price to roughly $1.8B. Financing is expected to be mostly debt.",
+    "source": "Dakota",
+    "url": "https://www.dakota.com/resources/blog/top-10-healthcare-transactions-october-2026",
+    "tags": [
+      "Surgical safety",
+      "Earnout"
+    ]
+  },
+  {
+    "id": "intrabio",
+    "acq": "Shionogi",
+    "date": "2026-10-05",
+    "buyer": "Shionogi",
+    "target": "IntraBio",
+    "sector": "Biopharma",
+    "type": "Acquisition",
+    "status": "Pending",
+    "value": 2000,
+    "close": "Nov–Dec 2026",
+    "title": "Shionogi buys rare disease drugmaker IntraBio for $2.0B upfront",
+    "summary": "Adds AQNEURSA, approved for Niemann-Pick disease type C and Ataxia-Telangiectasia, and builds on Shionogi’s rare disease push.",
+    "source": "Dakota",
+    "url": "https://www.dakota.com/resources/blog/top-10-healthcare-transactions-october-2026",
+    "tags": [
+      "Rare disease",
+      "Neurology"
+    ]
+  },
+  {
+    "id": "arisglobal",
+    "acq": "Dassault Systèmes",
+    "date": "2026-10-28",
+    "buyer": "Dassault Systèmes",
+    "target": "ArisGlobal (from Nordic Capital)",
+    "sector": "Health IT",
+    "type": "Carve-out",
+    "status": "Closed",
+    "value": 1800,
+    "close": "Completed",
+    "title": "Dassault Systèmes completes $1.8B purchase of ArisGlobal from Nordic Capital",
+    "summary": "Cash at closing plus up to $200M tied to AI-related revenue milestones. ArisGlobal’s regulatory, safety and quality platform serves 200+ life sciences clients and joins BIOVIA and MEDIDATA.",
+    "source": "Dakota",
+    "url": "https://www.dakota.com/resources/blog/top-10-healthcare-transactions-october-2026",
+    "tags": [
+      "Life sciences software",
+      "PE exit"
+    ]
+  },
+  {
+    "id": "pacira",
+    "acq": "Viatris",
+    "date": "2026-10-08",
+    "buyer": "Viatris",
+    "target": "Pacira BioSciences",
+    "sector": "Biopharma",
+    "type": "Acquisition",
+    "status": "Pending",
+    "value": 1650,
+    "close": "By end of 2026",
+    "title": "Viatris agrees to acquire Pacira for $36.50 a share in cash",
+    "summary": "A tender offer followed by a second-step merger. Pacira’s non-opioid pain products EXPAREL and ZILRETTA brought in about $746M in revenue over the 12 months to June 30, 2026.",
+    "source": "Dakota",
+    "url": "https://www.dakota.com/resources/blog/top-10-healthcare-transactions-october-2026",
+    "tags": [
+      "Pain",
+      "Tender offer"
+    ]
+  },
+  {
+    "id": "gameto",
+    "acq": "Ferring",
+    "date": "2026-10-27",
+    "buyer": "Ferring Pharmaceuticals",
+    "target": "Gameto",
+    "sector": "Biopharma",
+    "type": "Acquisition",
+    "status": "Pending",
+    "value": 1383,
+    "close": "Pending",
+    "title": "Ferring to take majority stake in women’s health biotech Gameto",
+    "summary": "Worth up to about $1.38B, subject to development, regulatory and commercial milestones. Sellers include Overwater Ventures, Insight Partners, RA Capital and Two Sigma Ventures.",
+    "source": "Dakota",
+    "url": "https://www.dakota.com/resources/blog/top-10-healthcare-transactions-october-2026",
+    "tags": [
+      "Women’s health",
+      "Milestones"
+    ]
+  },
+  {
+    "id": "silence",
+    "acq": "Merck KGaA",
+    "date": "2026-10-19",
+    "buyer": "Merck KGaA",
+    "target": "Silence Therapeutics",
+    "sector": "Biopharma",
+    "type": "Acquisition",
+    "status": "Pending",
+    "value": 1300,
+    "close": "Q1 2027",
+    "title": "Merck KGaA agrees to buy Silence Therapeutics at $20 per ADS",
+    "summary": "Structured as a U.K. scheme of arrangement and valued at $1.3B, with an enterprise value of $1.1B. Advisors were Morgan Stanley, Centerview Partners and Cooley.",
+    "source": "Dakota",
+    "url": "https://www.dakota.com/resources/blog/top-10-healthcare-transactions-october-2026",
+    "tags": [
+      "RNAi",
+      "Cross-border"
+    ]
+  },
+  {
+    "id": "pepstar",
+    "acq": "Gilead Sciences",
+    "date": "2026-10-22",
+    "buyer": "Gilead Sciences",
+    "target": "PepStar Therapeutics oral IL-23R program (HCXT-2001)",
+    "sector": "Biopharma",
+    "type": "Asset purchase",
+    "status": "Pending",
+    "value": 1275,
+    "close": "Q4 2026",
+    "title": "Gilead pays $1.275B upfront for PepStar’s oral IL-23R inhibitor program",
+    "summary": "Gives Gilead worldwide rights to the lead asset HCXT-2001. Gilead expects the deal to reduce fourth-quarter 2026 EPS by about $0.79 to $0.83.",
+    "source": "Dakota",
+    "url": "https://www.dakota.com/resources/blog/top-10-healthcare-transactions-october-2026",
+    "tags": [
+      "Immunology",
+      "Asset deal"
+    ]
+  },
+  {
+    "id": "boone",
+    "acq": "Ardent Health",
+    "date": "2026-11-13",
+    "buyer": "Ardent Health",
+    "target": "Boone Health",
+    "sector": "Providers",
+    "type": "Acquisition",
+    "status": "Pending",
+    "value": 47,
+    "close": "Q1 2027",
+    "title": "Ardent Health signs deal to buy Missouri’s Boone Health for $47M in cash",
+    "summary": "Includes the 392-bed Boone Hospital Center, Boone Health Medical Group, 19 care sites and related real estate. Subject to customary closing conditions.",
+    "source": "Becker’s",
+    "url": "https://www.beckershospitalreview.com/hospital-transactions-and-valuation/the-week-in-hospital-ma-34/",
+    "tags": [
+      "Hospital",
+      "Nonprofit sale"
+    ]
+  },
+  {
+    "id": "stlukes",
+    "acq": "BJC Health",
+    "date": "2026-11-13",
+    "buyer": "BJC Health",
+    "target": "St. Luke’s Hospital (Chesterfield, MO)",
+    "sector": "Providers",
+    "type": "Affiliation",
+    "status": "LOI",
+    "value": null,
+    "close": "Definitive agreement pending",
+    "title": "BJC Health and St. Luke’s sign letter of intent for St. Luke’s to join BJC",
+    "summary": "The parties will work toward a definitive agreement and regulatory reviews. St. Luke’s is an independent nonprofit with a 493-bed hospital and 30 locations across the St. Louis area.",
+    "source": "Becker’s",
+    "url": "https://www.beckershospitalreview.com/hospital-transactions-and-valuation/the-week-in-hospital-ma-34/",
+    "tags": [
+      "Hospital",
+      "Letter of intent"
+    ]
+  },
+  {
+    "id": "ovation",
+    "acq": "Parkview Health",
+    "date": "2026-11-13",
+    "buyer": "Parkview Health",
+    "target": "Ovation Healthcare",
+    "sector": "Health IT",
+    "type": "Acquisition",
+    "status": "Closed",
+    "value": null,
+    "close": "Completed (announced Oct 16)",
+    "title": "Parkview Health completes its acquisition of shared services firm Ovation Healthcare",
+    "summary": "Ovation partners with more than 500 healthcare organizations across 48 states, offering shared services such as revenue cycle management and information services aimed at rural and community hospitals.",
+    "source": "Becker’s",
+    "url": "https://www.beckershospitalreview.com/hospital-transactions-and-valuation/the-week-in-hospital-ma-34/",
+    "tags": [
+      "Shared services",
+      "Rural"
+    ]
+  },
+  {
+    "id": "orchard",
+    "acq": "WVU Health",
+    "date": "2026-11-13",
+    "buyer": "WVU Health",
+    "target": "Orchard Park Hospital (Wheeling, WV)",
+    "sector": "Providers",
+    "type": "Acquisition",
+    "status": "Closed",
+    "value": null,
+    "close": "Completed",
+    "title": "WVU Health closes on Orchard Park, a children’s psychiatric hospital",
+    "summary": "The facility is now a remote campus of WVU Medicine Wheeling Hospital, renamed WVU Medicine Healthy Minds – Kids, and keeps its pediatric behavioral health services.",
+    "source": "Becker’s",
+    "url": "https://www.beckershospitalreview.com/hospital-transactions-and-valuation/the-week-in-hospital-ma-34/",
+    "tags": [
+      "Behavioral health",
+      "Pediatrics"
+    ]
+  }
+]

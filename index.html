@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deal Ledger: Healthcare M&amp;A Terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#eef2f2; --panel:#f8faf9; --ink:#12202b; --muted:#5b6b75; --rule:#cfd9d9;
+  --accent:#0e6b63; --accent-soft:#d5ebe7; --bar:#0e6b63; --warn:#b4491f; --warn-soft:#f6e1d6; --scrim:rgba(18,32,43,.45);
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1a1f;--panel:#14232a;--ink:#e4eceb;--muted:#8fa3a8;--rule:#25373e;--accent:#5fc9bb;--accent-soft:#17383a;--bar:#3fa99b;--warn:#f0966d;--warn-soft:#3a2519;--scrim:rgba(0,0,0,.6);color-scheme:dark;}}
+:root[data-theme="dark"]{--bg:#0f1a1f;--panel:#14232a;--ink:#e4eceb;--muted:#8fa3a8;--rule:#25373e;--accent:#5fc9bb;--accent-soft:#17383a;--bar:#3fa99b;--warn:#f0966d;--warn-soft:#3a2519;--scrim:rgba(0,0,0,.6);color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
+a{color:inherit} button{font:inherit;color:inherit} :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:20px;padding:14px 0;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.brand{font:600 22px/1 var(--serif);letter-spacing:-.01em;margin:0}
+.tabs{display:flex;gap:2px;flex:1;flex-wrap:wrap}
+.tab{background:none;border:0;padding:6px 12px;border-radius:5px;cursor:pointer;font-size:14px}
+.tab:hover{background:var(--accent-soft)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.tab .n{font-size:12px;opacity:.7;margin-left:4px;font-variant-numeric:tabular-nums}
+.cmd{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:6px 10px;cursor:pointer;color:var(--muted);min-width:220px;justify-content:space-between}
+kbd{font:12px var(--sans);color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:0 6px;background:var(--bg)}
+.ghost{background:none;border:1px solid var(--rule);border-radius:5px;padding:5px 10px;cursor:pointer;font-size:13px}
+.ghost:hover{border-color:var(--accent)}
+
+/* stats strip */
+.stats{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--rule)}
+.stat{padding:16px 16px 14px 0;border-right:1px solid var(--rule);margin-right:16px}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:600 30px/1 var(--serif);font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.01em}
+.stat span{font-size:13px;color:var(--muted)}
+
+/* feed layout */
+.feedgrid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0}
+aside{padding:22px 20px 40px 0;border-right:1px solid var(--rule)}
+.group{margin:0 0 18px}
+.group h2{font:600 12px/1 var(--sans);color:var(--muted);margin:0 0 8px;letter-spacing:.02em}
+.lens{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;padding:5px 8px;margin:0 -8px;border-radius:4px;cursor:pointer;text-align:left;font-size:14px}
+.lens:hover{background:var(--accent-soft)}
+.lens[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.lens .n{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+.lens[aria-pressed="true"] .n{color:inherit;opacity:.85}
+.views{display:flex;flex-direction:column;gap:2px}
+.view{display:flex;justify-content:space-between;gap:6px}
+.view .lens{flex:1;margin:0}
+.view .x{background:none;border:0;cursor:pointer;color:var(--muted);padding:0 6px}
+.saveview{display:flex;gap:6px;margin-top:8px}
+.saveview input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:4px 8px;color:var(--ink);font:inherit;font-size:13px}
+
+main{padding:22px 0 80px 26px;min-width:0}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.search{flex:1 1 240px;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:6px 10px}
+.search input{flex:1;border:0;background:none;color:var(--ink);font:inherit;outline:none;min-width:0}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.seg button{background:var(--panel);border:0;padding:6px 12px;cursor:pointer;font-size:13px}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;margin-left:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}
+.chip{background:var(--accent-soft);border:0;border-radius:99px;padding:2px 10px;font-size:12px;cursor:pointer}
+.chip::after{content:" \00d7"}
+
+.row{display:grid;grid-template-columns:116px minmax(0,1fr) 160px;gap:20px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.val{display:flex;flex-direction:column;gap:6px;padding-top:3px}
+.amt{font:600 24px/1 var(--serif);font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.01em}
+.amt.na{font:500 15px/1.4 var(--sans);color:var(--muted)}
+.meter{height:6px;background:var(--rule);border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--bar)}
+.date{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.body h3{font:600 20px/1.25 var(--serif);margin:0 0 4px}
+.body h3 button{background:none;border:0;padding:0;text-align:left;cursor:pointer;font:inherit;letter-spacing:inherit}
+.body h3 button:hover{text-decoration:underline;text-underline-offset:3px}
+.parties{font-size:14px;color:var(--muted);margin:0 0 8px}.parties b{color:var(--ink);font-weight:600}
+.sum{margin:0 0 10px;max-width:70ch}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;padding:1px 8px;border:1px solid var(--rule);border-radius:4px;background:var(--panel);cursor:pointer}
+.tag:hover{border-color:var(--accent)}
+.tag.status{border-color:transparent;background:var(--accent-soft)}
+.tag.status.pending{background:var(--warn-soft);color:var(--warn)}
+.tag.note{border-style:dashed}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:7px;font-size:13px;text-align:right}
+.src{color:var(--muted)}
+.open{text-decoration:none;border-bottom:1px solid var(--accent);color:var(--accent)}
+.close{font-size:12px;color:var(--muted)}
+.btns{display:flex;gap:6px}
+.sm{background:none;border:1px solid var(--rule);border-radius:4px;padding:3px 9px;cursor:pointer;font-size:12px}
+.sm[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.empty{padding:60px 0;text-align:center;color:var(--muted)}
+.note-foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:72ch}
+
+/* panels (leaderboards / compare / watchlist) */
+.page{padding:26px 0 80px}
+.page h2{font:600 26px/1.1 var(--serif);margin:0 0 4px;letter-spacing:-.01em}
+.page .lede{color:var(--muted);margin:0 0 22px;max-width:62ch}
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:36px}
+.board h3{font:600 14px/1 var(--sans);margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.lb{display:grid;grid-template-columns:22px minmax(0,1fr) 64px;gap:4px 10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule);font-size:14px;cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.lb:hover{background:var(--accent-soft)}
+.lb .rk{color:var(--muted);font-variant-numeric:tabular-nums}
+.lb .vv{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.lb .track{grid-column:2/4;height:4px;background:var(--rule);border-radius:2px;overflow:hidden}
+.lb .track i{display:block;height:100%;background:var(--bar)}
+.lb small{color:var(--muted);font-weight:400}
+
+.tablewrap{overflow-x:auto}
+table.cmp{border-collapse:collapse;min-width:640px;width:100%}
+.cmp th,.cmp td{padding:10px 14px 10px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);font-size:14px}
+.cmp th[scope="row"]{color:var(--muted);font-weight:500;width:130px}
+.cmp thead th{font:600 17px/1.25 var(--serif);border-bottom:1px solid var(--ink)}
+.cmp .big{font:600 22px/1 var(--serif)}
+.best{background:var(--accent-soft);padding:2px 6px;border-radius:3px}
+
+.wlrow{border-bottom:1px solid var(--rule);padding:16px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,340px);gap:22px}
+.wlrow h3{font:600 18px/1.25 var(--serif);margin:0 0 3px}
+textarea{width:100%;min-height:74px;background:var(--panel);border:1px solid var(--rule);border-radius:5px;padding:8px;color:var(--ink);font:inherit;font-size:14px;resize:vertical}
+.privacy{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:var(--scrim);display:none;z-index:40}
+.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--bg);border-left:1px solid var(--rule);z-index:50;transform:translateX(100%);transition:transform .18s ease;overflow-y:auto;padding:calc(22px + env(safe-area-inset-top,0px)) 24px calc(30px + env(safe-area-inset-bottom,0px))}
+.drawer.on{transform:none}
+.drawer h2{font:600 26px/1.15 var(--serif);margin:10px 0 6px;letter-spacing:-.01em}
+.spec{display:grid;grid-template-columns:110px 1fr;gap:0;margin:18px 0}
+.spec dt,.spec dd{margin:0;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.spec dt{color:var(--muted)}
+.dhead{display:flex;justify-content:space-between;align-items:center}
+
+/* palette */
+.pal{position:fixed;left:50%;top:12vh;transform:translateX(-50%);width:min(620px,calc(100% - 24px));background:var(--bg);border:1px solid var(--ink);border-radius:8px;z-index:60;display:none;overflow:hidden}
+.pal.on{display:block}
+.pal input{width:100%;border:0;border-bottom:1px solid var(--rule);background:var(--panel);color:var(--ink);font:inherit;font-size:17px;padding:14px 16px;outline:none}
+.pal ul{list-style:none;margin:0;padding:6px;max-height:50vh;overflow-y:auto}
+.pal li{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:5px;cursor:pointer;font-size:14px}
+.pal li[aria-selected="true"]{background:var(--accent);color:var(--bg)}
+.pal li .k{opacity:.7;font-size:12px}
+.pal .hint{padding:8px 14px;font-size:12px;color:var(--muted);border-top:1px solid var(--rule)}
+
+.tray{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 8px 8px 18px;display:none;gap:12px;align-items:center;z-index:30;font-size:14px}
+.tray.on{display:flex}
+.tray button{background:var(--bg);color:var(--ink);border:0;border-radius:99px;padding:5px 14px;cursor:pointer}
+
+@media (max-width:900px){
+  .wrap{padding:0 16px}
+  .stats{grid-template-columns:repeat(3,1fr)} .stat{padding:12px 8px 10px 0;margin-right:8px;border-bottom:1px solid var(--rule)}
+  .feedgrid{grid-template-columns:1fr}
+  aside{border-right:0;border-bottom:1px solid var(--rule);padding:16px 0 4px;display:flex;gap:22px;overflow-x:auto}
+  .group{min-width:170px;flex:0 0 auto}
+  main{padding:18px 0 80px}
+  .row{grid-template-columns:1fr;gap:10px}
+  .val{flex-direction:row;align-items:center;gap:12px}.val .meter{flex:1}
+  .side{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;text-align:left}
+  .wlrow{grid-template-columns:1fr}
+  .cmd{min-width:0;flex:1}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="brand">Deal Ledger</p>
+    <nav class="tabs" role="tablist" aria-label="Views" id="tabs"></nav>
+    <button class="cmd" id="open-pal" type="button"><span>Find a deal, buyer, sector…</span><kbd id="kbd">Ctrl K</kbd></button>
+    <button class="ghost" id="theme" type="button">Theme</button>
+  </header>
+  <section class="stats" id="stats" aria-label="Summary"></section>
+  <div id="view"></div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Deal details" style="display:block;border-right:0"></aside>
+<div class="pal" id="pal" role="dialog" aria-label="Search">
+  <input id="pal-q" type="text" placeholder="Search deals, buyers, sectors, sources…" autocomplete="off" aria-label="Search everything">
+  <ul id="pal-list" role="listbox"></ul>
+  <div class="hint">Up and down to move, Enter to open, Esc to close</div>
+</div>
+<div class="tray" id="tray"><span id="tray-n"></span><button id="tray-go" type="button">Compare</button></div>
+
+<script>
+
+
+const LENSES=[{key:"sector",label:"Sector"},{key:"type",label:"Deal type"},{key:"status",label:"Status"},{key:"size",label:"Size"},{key:"source",label:"Source"}];
+const SIZE_ORDER=["$1B and up","$100M to $1B","Under $100M","Undisclosed"];
+const sizeOf=d=>d.value==null?"Undisclosed":d.value>=1000?"$1B and up":d.value>=100?"$100M to $1B":"Under $100M";
+let DEALS=[],byId={},MAXVAL=1;
+
+const S={tab:"feed",q:"",sort:"date",filters:{},onlySaved:false,saved:new Set(),notes:{},views:[],compare:[],drawer:null};
+
+/* browser-local storage, always guarded */
+function load(k,fallback){try{const r=localStorage.getItem(k);return r?JSON.parse(r):fallback}catch(e){return fallback}}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+S.saved=new Set(load("dl-saved",[]));S.notes=load("dl-notes",{});S.views=load("dl-views",[]);
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function money(v){if(v==null)return null;if(v>=1000){const b=v/1000;return"$"+(Math.round(b*100)/100)+"B"}return"$"+v+"M"}
+const pend=d=>d.status==="Pending"||d.status==="LOI";
+
+function matches(d,skip){
+  const q=S.q.trim().toLowerCase();
+  if(q){const hay=[d.buyer,d.acq,d.target,d.sector,d.type,d.title,d.summary,d.source,d.status,d.tags.join(" ")].join(" ").toLowerCase();
+    if(!q.split(/\s+/).every(t=>hay.includes(t)))return false}
+  for(const k in S.filters){if(k!==skip&&d[k]!==S.filters[k])return false}
+  if(S.onlySaved&&!S.saved.has(d.id))return false;
+  return true;
+}
+function sorted(list){
+  return list.slice().sort((a,b)=>S.sort==="value"?(b.value??-1)-(a.value??-1)||b.date.localeCompare(a.date):b.date.localeCompare(a.date)||(b.value??-1)-(a.value??-1));
+}
+
+/* tabs and stats */
+const TABS=[["feed","Feed"],["boards","Leaderboards"],["compare","Compare"],["watch","Watchlist"]];
+function renderTabs(){
+  $("tabs").innerHTML=TABS.map(([k,l])=>{
+    const n=k==="compare"?S.compare.length:k==="watch"?S.saved.size:"";
+    return'<button class="tab" role="tab" type="button" data-tab="'+k+'" aria-selected="'+(S.tab===k)+'">'+l+(n?'<span class="n">'+n+'</span>':'')+'</button>'}).join("");
+}
+function renderStats(){
+  const total=DEALS.reduce((s,d)=>s+(d.value||0),0);
+  const sectors=new Set(DEALS.map(d=>d.sector)).size, buyers=new Set(DEALS.map(d=>d.acq)).size;
+  const items=[[DEALS.length,"deals tracked"],[money(total),"headline value"],[DEALS.filter(pend).length,"still pending"],[DEALS.filter(d=>d.status==="Closed").length,"closed"],[buyers,"buyers"],[sectors,"sectors"]];
+  $("stats").innerHTML=items.map(([v,l])=>'<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>').join("");
+}
+
+/* feed */
+function lensCounts(key){const c={};DEALS.forEach(d=>{if(matches(d,key))c[d[key]]=(c[d[key]]||0)+1});return c}
+function feedView(){
+  const list=sorted(DEALS.filter(d=>matches(d)));
+  const lenses=LENSES.map(l=>{
+    const c=lensCounts(l.key);let keys=Object.keys(c);
+    keys=l.key==="size"?keys.sort((a,b)=>SIZE_ORDER.indexOf(a)-SIZE_ORDER.indexOf(b)):keys.sort((a,b)=>c[b]-c[a]||a.localeCompare(b));
+    return keys.length?'<div class="group"><h2>'+l.label+'</h2>'+keys.map(k=>'<button class="lens" type="button" data-lens="'+l.key+'" data-val="'+esc(k)+'" aria-pressed="'+(S.filters[l.key]===k)+'"><span>'+esc(k)+'</span><span class="n">'+c[k]+'</span></button>').join("")+'</div>':"";
+  }).join("");
+  const views='<div class="group"><h2>Saved views</h2><div class="views">'+
+    (S.views.length?S.views.map((v,i)=>'<div class="view"><button class="lens" type="button" data-view="'+i+'"><span>'+esc(v.name)+'</span></button><button class="x" type="button" data-delview="'+i+'" aria-label="Delete view '+esc(v.name)+'">&times;</button></div>').join(""):'<span style="font-size:13px;color:var(--muted)">None yet. Set filters, then name and save them.</span>')+
+    '</div><div class="saveview"><input id="viewname" type="text" placeholder="Name this view" aria-label="View name"><button class="sm" type="button" id="saveview">Save</button></div></div>';
+  const mine='<div class="group"><h2>Personal</h2><button class="lens" type="button" id="onlysaved" aria-pressed="'+S.onlySaved+'"><span>Watchlist only</span><span class="n">'+S.saved.size+'</span></button></div>';
+  const chips=Object.keys(S.filters).map(k=>'<button class="chip" type="button" data-unfilter="'+k+'" aria-label="Remove filter '+esc(S.filters[k])+'">'+esc(S.filters[k])+'</button>').join("");
+  const rows=list.length?list.map(rowHTML).join(""):'<div class="empty">No deals match these filters.<br><button class="sm" type="button" id="reset" style="margin-top:10px">Clear filters</button></div>';
+  return'<div class="feedgrid"><div class="lenses" style="padding:22px 20px 40px 0;border-right:1px solid var(--rule)">'+mine+lenses+views+'</div><main>'+
+    '<div class="bar"><label class="search"><span aria-hidden="true">&#9906;</span><input id="q" type="search" placeholder="Filter this feed…" aria-label="Filter feed" value="'+esc(S.q)+'" autocomplete="off"></label>'+
+    '<div class="seg" role="group" aria-label="Sort"><button type="button" data-sort="date" aria-pressed="'+(S.sort==="date")+'">Newest</button><button type="button" data-sort="value" aria-pressed="'+(S.sort==="value")+'">Largest</button></div>'+
+    '<span class="count">'+list.length+' of '+DEALS.length+' visible &middot; '+money(list.reduce((s,d)=>s+(d.value||0),0))+'</span></div>'+
+    '<div class="chips">'+chips+'</div><div role="feed" aria-label="Deals">'+rows+'</div>'+
+    '<p class="note-foot">Dates are when the linked source reported the deal. Values are headline figures as reported (enterprise or equity value, with earnouts where noted) and are not strictly comparable.</p></main></div>';
+}
+function rowHTML(d){
+  const pct=d.value?Math.max(4,Math.round(Math.sqrt(d.value/MAXVAL)*100)):0, sv=S.saved.has(d.id), cp=S.compare.includes(d.id);
+  return'<article class="row"><div class="val">'+(d.value!=null?'<span class="amt">'+money(d.value)+'</span><span class="meter"><i style="width:'+pct+'%"></i></span>':'<span class="amt na">Not disclosed</span>')+'<span class="date">'+d.date+'</span></div>'+
+  '<div class="body"><h3><button type="button" data-open="'+d.id+'">'+esc(d.title)+'</button></h3><p class="parties"><b>'+esc(d.buyer)+'</b> acquiring <b>'+esc(d.target)+'</b></p><p class="sum">'+esc(d.summary)+'</p>'+
+  '<div class="tags"><span class="tag status '+(pend(d)?"pending":"")+'">'+esc(d.status)+'</span>'+[d.sector,d.type].concat(d.tags).map(t=>'<span class="tag" data-tag="'+esc(t)+'">'+esc(t)+'</span>').join("")+(S.notes[d.id]?'<span class="tag note">Has note</span>':'')+'</div></div>'+
+  '<div class="side"><span class="src">'+esc(d.source)+'</span><a class="open" href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">Open source</a><span class="close">Close: '+esc(d.close)+'</span>'+
+  '<div class="btns"><button class="sm" type="button" data-save="'+d.id+'" aria-pressed="'+sv+'">'+(sv?"Watching":"Watch")+'</button><button class="sm" type="button" data-cmp="'+d.id+'" aria-pressed="'+cp+'">'+(cp?"Added":"Compare")+'</button></div></div></article>';
+}
+
+/* leaderboards */
+function board(title,rows,fmt){
+  const max=Math.max(...rows.map(r=>r.v),1);
+  return'<div class="board"><h3>'+title+'</h3>'+rows.map((r,i)=>'<button class="lb" type="button" data-go="'+esc(r.key)+'" data-gv="'+esc(r.name)+'"><span class="rk">'+(i+1)+'</span><span>'+esc(r.name)+' <small>'+esc(r.sub)+'</small></span><span class="vv">'+fmt(r.v)+'</span><span class="track"><i style="width:'+Math.max(3,Math.round(r.v/max*100))+'%"></i></span></button>').join("")+'</div>';
+}
+function group(keyFn){const m={};DEALS.forEach(d=>{const k=keyFn(d);(m[k]=m[k]||{name:k,n:0,v:0}).n++;m[k].v+=d.value||0});return Object.values(m)}
+function boardsView(){
+  const acq=group(d=>d.acq).sort((a,b)=>b.v-a.v||b.n-a.n).slice(0,8).map(r=>({name:r.name,key:"acq",sub:r.n+(r.n>1?" deals":" deal"),v:r.v}));
+  const sec=group(d=>d.sector).sort((a,b)=>b.v-a.v).map(r=>({name:r.name,key:"sector",sub:r.n+" deals",v:r.v}));
+  const typ=group(d=>d.type).sort((a,b)=>b.n-a.n||b.v-a.v).map(r=>({name:r.name,key:"type",sub:money(r.v)+" total",v:r.n}));
+  const big=sorted(DEALS).filter(d=>d.value).sort((a,b)=>b.value-a.value).slice(0,8).map(d=>({name:d.target,key:"id",gv:d.id,sub:d.acq,v:d.value}));
+  const bigHTML=board("Largest deals",big,money).replace(/data-go="id" data-gv="[^"]*"/g,"data-go=\"id\" data-gv=\"x\"");
+  // rebuild largest with ids
+  let largest='<div class="board"><h3>Largest deals</h3>'+big.map((r,i)=>'<button class="lb" type="button" data-open="'+r.gv+'"><span class="rk">'+(i+1)+'</span><span>'+esc(r.name)+' <small>'+esc(r.sub)+'</small></span><span class="vv">'+money(r.v)+'</span><span class="track"><i style="width:'+Math.max(3,Math.round(r.v/big[0].v*100))+'%"></i></span></button>').join("")+'</div>';
+  return'<div class="page"><h2>Leaderboards</h2><p class="lede">Standings across everything in the ledger. Select a row to filter the feed to it.</p><div class="boards">'+
+    largest+board("Most active buyers by headline value",acq,money)+board("Sectors by headline value",sec,money)+board("Deal types by count",typ,v=>v+(v>1?" deals":" deal"))+'</div></div>';
+}
+
+/* compare */
+function compareView(){
+  const ds=S.compare.map(id=>byId[id]);
+  if(ds.length<2)return'<div class="page"><h2>Compare</h2><p class="lede">Pick two or three deals with the Compare button on any row, then come back here to see them side by side.</p>'+
+    (ds.length?'<p>Selected: '+ds.map(d=>esc(d.target)).join(", ")+'</p>':"")+'<button class="ghost" type="button" data-tab="feed">Go to the feed</button></div>';
+  const maxv=Math.max(...ds.map(d=>d.value||0));
+  const rows=[["Value",d=>d.value!=null?'<span class="big'+(d.value===maxv&&ds.length>1?"":"")+'">'+money(d.value)+'</span>':"Not disclosed"],["Buyer",d=>esc(d.buyer)],["Sector",d=>esc(d.sector)],["Deal type",d=>esc(d.type)],["Status",d=>esc(d.status)],["Expected close",d=>esc(d.close)],["Reported",d=>d.date],["Source",d=>esc(d.source)],["Tags",d=>esc(d.tags.join(", "))],["Summary",d=>esc(d.summary)]];
+  return'<div class="page"><h2>Compare</h2><p class="lede">Side by side. Headline values are as reported and not directly comparable.</p><div class="tablewrap"><table class="cmp"><thead><tr><th></th>'+ds.map(d=>'<th scope="col">'+esc(d.target)+'<br><button class="sm" type="button" data-cmp="'+d.id+'">Remove</button></th>').join("")+'</tr></thead><tbody>'+
+    rows.map(([l,f])=>'<tr><th scope="row">'+l+'</th>'+ds.map(d=>'<td>'+f(d)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div></div>';
+}
+
+/* watchlist */
+function watchView(){
+  const ds=sorted(DEALS.filter(d=>S.saved.has(d.id)));
+  if(!ds.length)return'<div class="page"><h2>Watchlist</h2><p class="lede">Use Watch on any deal to keep it here and jot private notes. Stored only in this browser, no account.</p><button class="ghost" type="button" data-tab="feed">Go to the feed</button></div>';
+  return'<div class="page"><h2>Watchlist</h2><p class="lede">Deals you are tracking. Notes stay in this browser only.</p>'+ds.map(d=>
+    '<div class="wlrow"><div><h3><button type="button" data-open="'+d.id+'" style="background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left">'+esc(d.title)+'</button></h3><div class="parties"><b>'+esc(d.acq)+'</b> and <b>'+esc(d.target)+'</b> &middot; '+(d.value!=null?money(d.value):"value not disclosed")+' &middot; '+esc(d.status)+', close: '+esc(d.close)+'</div><button class="sm" type="button" data-save="'+d.id+'" aria-pressed="true">Stop watching</button></div>'+
+    '<div><textarea data-note="'+d.id+'" aria-label="Private note on '+esc(d.target)+'" placeholder="Private note">'+esc(S.notes[d.id]||"")+'</textarea><div class="privacy">Stored only in your browser.</div></div></div>').join("")+'</div>';
+}
+
+/* drawer */
+function drawerHTML(d){
+  const sv=S.saved.has(d.id),cp=S.compare.includes(d.id);
+  return'<div class="dhead"><span class="tag status '+(pend(d)?"pending":"")+'">'+esc(d.status)+'</span><button class="ghost" type="button" id="dclose">Close</button></div>'+
+  '<h2>'+esc(d.title)+'</h2><div class="amt'+(d.value==null?" na":"")+'">'+(d.value!=null?money(d.value):"Value not disclosed")+'</div>'+
+  '<dl class="spec"><dt>Buyer</dt><dd>'+esc(d.buyer)+'</dd><dt>Target</dt><dd>'+esc(d.target)+'</dd><dt>Sector</dt><dd><a href="#" data-go="sector" data-gv="'+esc(d.sector)+'">'+esc(d.sector)+'</a></dd><dt>Deal type</dt><dd>'+esc(d.type)+'</dd><dt>Reported</dt><dd>'+d.date+'</dd><dt>Expected close</dt><dd>'+esc(d.close)+'</dd><dt>Source</dt><dd><a class="open" href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">'+esc(d.source)+'</a></dd></dl>'+
+  '<p>'+esc(d.summary)+'</p><div class="tags" style="margin:12px 0 18px">'+d.tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join("")+'</div>'+
+  '<div class="btns" style="margin-bottom:18px"><button class="sm" type="button" data-save="'+d.id+'" aria-pressed="'+sv+'">'+(sv?"Watching":"Watch")+'</button><button class="sm" type="button" data-cmp="'+d.id+'" aria-pressed="'+cp+'">'+(cp?"Added to compare":"Compare")+'</button></div>'+
+  '<label for="dnote" style="font-size:13px;color:var(--muted)">Private note</label><textarea id="dnote" data-note="'+d.id+'" placeholder="Jot a thought on this deal">'+esc(S.notes[d.id]||"")+'</textarea><div class="privacy">Stored only in your browser.</div>';
+}
+function openDrawer(id){S.drawer=id;$("drawer").innerHTML=drawerHTML(byId[id]);$("drawer").classList.add("on");$("scrim").classList.add("on");$("dclose").focus()}
+function closeDrawer(){S.drawer=null;$("drawer").classList.remove("on");$("scrim").classList.remove("on")}
+
+/* palette */
+let palItems=[],palSel=0;
+function palBuild(q){
+  q=q.trim().toLowerCase();const out=[];
+  const ok=s=>!q||s.toLowerCase().includes(q);
+  DEALS.forEach(d=>{if(ok([d.target,d.buyer,d.acq,d.title].join(" ")))out.push({k:"Deal",label:d.target+" ("+d.acq+")",run:()=>{openDrawer(d.id)}})});
+  [...new Set(DEALS.map(d=>d.acq))].forEach(a=>{if(ok(a))out.push({k:"Buyer",label:a,run:()=>jump("acq",a)})});
+  [...new Set(DEALS.map(d=>d.sector))].forEach(a=>{if(ok(a))out.push({k:"Sector",label:a,run:()=>jump("sector",a)})});
+  [...new Set(DEALS.map(d=>d.source))].forEach(a=>{if(ok(a))out.push({k:"Source",label:a,run:()=>jump("source",a)})});
+  TABS.forEach(([k,l])=>{if(ok(l))out.push({k:"Go to",label:l,run:()=>setTab(k)})});
+  return out.slice(0,40);
+}
+function palRender(){
+  $("pal-list").innerHTML=palItems.length?palItems.map((it,i)=>'<li role="option" data-i="'+i+'" aria-selected="'+(i===palSel)+'"><span>'+esc(it.label)+'</span><span class="k">'+it.k+'</span></li>').join(""):'<li style="cursor:default">Nothing found. Try a company name or sector.</li>';
+  const sel=$("pal-list").querySelector('[aria-selected="true"]');if(sel)sel.scrollIntoView({block:"nearest"});
+}
+function openPal(){$("pal").classList.add("on");$("scrim").classList.add("on");$("pal-q").value="";palItems=palBuild("");palSel=0;palRender();$("pal-q").focus()}
+function closePal(){$("pal").classList.remove("on");if(!S.drawer)$("scrim").classList.remove("on")}
+function jump(key,val){closeDrawer();closePal();S.q="";S.filters={};S.onlySaved=false;
+  if(key==="acq"){S.q=val}else S.filters[key]=val;setTab("feed")}
+
+/* render */
+function setTab(t){S.tab=t;render();window.scrollTo(0,0)}
+function render(){
+  const active=document.activeElement&&document.activeElement.id;
+  renderTabs();renderStats();
+  $("view").innerHTML=S.tab==="feed"?feedView():S.tab==="boards"?boardsView():S.tab==="compare"?compareView():watchView();
+  const t=$("tray");t.classList.toggle("on",S.compare.length>0&&S.tab!=="compare");$("tray-n").textContent=S.compare.length+" selected to compare";
+  if(active==="q"){const i=$("q");if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
+  if(S.drawer)$("drawer").innerHTML=drawerHTML(byId[S.drawer]);
+}
+function toggleSet(arr,id,max){const i=arr.indexOf(id);if(i>=0)arr.splice(i,1);else{if(max&&arr.length>=max)arr.shift();arr.push(id)}}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-tab],[data-lens],[data-unfilter],[data-sort],[data-save],[data-cmp],[data-open],[data-tag],[data-go],[data-view],[data-delview],#saveview,#onlysaved,#reset,#dclose,#open-pal,#tray-go,#theme,.pal li[data-i]");
+  if(!t)return;
+  const d=t.dataset;
+  if(d.tab){setTab(d.tab)}
+  else if(d.lens){if(S.filters[d.lens]===d.val)delete S.filters[d.lens];else S.filters[d.lens]=d.val;render()}
+  else if(d.unfilter){delete S.filters[d.unfilter];render()}
+  else if(d.sort){S.sort=d.sort;render()}
+  else if(d.save){S.saved.has(d.save)?S.saved.delete(d.save):S.saved.add(d.save);store("dl-saved",[...S.saved]);render()}
+  else if(d.cmp){toggleSet(S.compare,d.cmp,3);render()}
+  else if(d.open){openDrawer(d.open)}
+  else if(d.tag){S.q=d.tag;S.tab="feed";render()}
+  else if(d.go){e.preventDefault();jump(d.go,d.gv)}
+  else if(d.view!==undefined){const v=S.views[+d.view];S.q=v.q;S.filters=Object.assign({},v.filters);S.sort=v.sort;S.onlySaved=v.onlySaved;render()}
+  else if(d.delview!==undefined){S.views.splice(+d.delview,1);store("dl-views",S.views);render()}
+  else if(t.id==="saveview"){const n=$("viewname").value.trim();if(!n)return $("viewname").focus();S.views.push({name:n,q:S.q,filters:Object.assign({},S.filters),sort:S.sort,onlySaved:S.onlySaved});store("dl-views",S.views);render()}
+  else if(t.id==="onlysaved"){S.onlySaved=!S.onlySaved;render()}
+  else if(t.id==="reset"){S.q="";S.filters={};S.onlySaved=false;render()}
+  else if(t.id==="dclose"){closeDrawer()}
+  else if(t.id==="open-pal"){openPal()}
+  else if(t.id==="tray-go"){setTab("compare")}
+  else if(t.id==="theme"){const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark"}
+  else if(t.matches(".pal li[data-i]")){const it=palItems[+d.i];if(it){closePal();it.run()}}
+});
+$("scrim").addEventListener("click",()=>{closeDrawer();closePal()});
+document.addEventListener("input",e=>{
+  if(e.target.id==="q"){S.q=e.target.value;render()}
+  else if(e.target.id==="pal-q"){palItems=palBuild(e.target.value);palSel=0;palRender()}
+  else if(e.target.dataset&&e.target.dataset.note){const id=e.target.dataset.note;if(e.target.value)S.notes[id]=e.target.value;else delete S.notes[id];store("dl-notes",S.notes)}
+});
+document.addEventListener("keydown",e=>{
+  const palOn=$("pal").classList.contains("on"),typing=/INPUT|TEXTAREA/.test(document.activeElement.tagName);
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();palOn?closePal():openPal();return}
+  if(e.key==="/"&&!typing&&!palOn){e.preventDefault();openPal();return}
+  if(palOn){
+    if(e.key==="ArrowDown"){e.preventDefault();palSel=Math.min(palSel+1,palItems.length-1);palRender()}
+    else if(e.key==="ArrowUp"){e.preventDefault();palSel=Math.max(palSel-1,0);palRender()}
+    else if(e.key==="Enter"){const it=palItems[palSel];if(it){closePal();it.run()}}
+    else if(e.key==="Escape"){closePal()}
+    return;
+  }
+  if(e.key==="Escape"){if(S.drawer)closeDrawer();else if(typing)document.activeElement.blur()}
+});
+$("kbd").textContent=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)?"\u2318K":"Ctrl K";
+fetch("data/deals.json",{cache:"no-cache"})
+  .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
+  .then(data=>{
+    DEALS=data;DEALS.forEach(d=>{d.size=sizeOf(d);d.tags=d.tags||[]});
+    byId=Object.fromEntries(DEALS.map(d=>[d.id,d]));
+    MAXVAL=Math.max(1,...DEALS.map(d=>d.value||0));
+    render();
+  })
+  .catch(err=>{
+    renderTabs();
+    $("view").innerHTML='<div class="empty">Could not load data/deals.json ('+esc(err.message)+').<br>If you opened index.html directly from disk, run a local server instead: <code>npx serve .</code></div>';
+  });
+</script>
+</body>
+</html>

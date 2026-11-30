@@ -1,0 +1,10 @@
+{
+  "name": "deal-ledger",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve .",
+    "validate": "node scripts/validate.mjs",
+    "update": "node scripts/update-deals.mjs"
+  }
+}
