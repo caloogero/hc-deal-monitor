@@ -3,7 +3,7 @@
 A links-first healthcare M&A feed. Static site: no build step, no database.
 
 ```
-index.html                     the whole UI (feed, leaderboards, compare, watchlist, Cmd-K)
+index.html                     the whole UI (feed, leaderboards, compare, watchlist, Cmd-K), black terminal theme with a light toggle
 data/deals.json                the published deals. Edit this file to add or fix deals.
 data/inbox.json                candidate headlines collected automatically. Review, then promote.
 scripts/update-deals.mjs       reads RSS feeds into the inbox (never touches deals.json)
